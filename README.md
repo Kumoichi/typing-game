@@ -34,3 +34,24 @@ Next.js についてさらに詳しく知るには、以下のリソースをご
 Next.js アプリをデプロイする最も簡単な方法は、Next.js の開発元が提供する [Vercel プラットフォーム](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) を使用することです。
 
 詳細については [Next.js デプロイメントドキュメント](https://nextjs.org/docs/app/building-your-application/deploying) をご確認ください。
+
+## Claude使用状況
+
+このプロジェクトでは [Claude Code Action](https://github.com/anthropics/claude-code-action) を使用して、GitHub Issues や PR の自動対応を行っています。
+
+### 利用概要
+
+| 項目 | 内容 |
+|------|------|
+| 利用モデル | Claude Sonnet 4.6 |
+| 用途 | Issue対応・コード変更・README更新 |
+| トリガー | `@claude` メンション |
+
+### 使用履歴
+
+| 日付 | Issue/PR | 内容 | GitHub Actions |
+|------|----------|------|----------------|
+| 2026-06-16 | [#7](https://github.com/Kumoichi/typing-game/issues/7) | README更新（Claude使用状況セクション追加） | [Run #1](https://github.com/Kumoichi/typing-game/actions/runs/27586431473) |
+| 2026-06-16 | [#7](https://github.com/Kumoichi/typing-game/issues/7) | README再更新（使用履歴テーブル更新） | [Run #2](https://github.com/Kumoichi/typing-game/actions/runs/27586667382) |
+
+> 今後 `@claude` を使うたびに、この履歴テーブルに追記されます。
