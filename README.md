@@ -1,4 +1,24 @@
+# タイピングゲーム (Typing Game)
+
 これは [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app) を使用してブートストラップされた [Next.js](https://nextjs.org) プロジェクトです。
+
+## Claude 使用状況
+
+このプロジェクトでは [Claude Code Action](https://github.com/anthropics/claude-code-action) を使用して、GitHub Issues・Pull Requests の自動対応を行っています。
+
+| 項目 | 内容 |
+|------|------|
+| 利用モデル | Claude Sonnet 4.6 |
+| 主な用途 | Issue対応、コードレビュー、PR作成 |
+| トリガー | `@claude` メンション |
+
+### 使用量の変化履歴
+
+| 日付 | Issue/PR | 内容 | 概算トークン数 |
+|------|----------|------|--------------|
+| 2026-06-16 | #7 | README更新（テスト） | 約 2,000 tokens |
+
+> **備考**: 上記のトークン数は概算です。実際の使用量は [GitHub Actions のログ](https://github.com/Kumoichi/typing-game/actions) で確認できます。
 
 ## はじめに
 
