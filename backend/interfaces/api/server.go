@@ -7,10 +7,8 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/Kumoichi/typing-game/backend/internal/application"
 	"github.com/Kumoichi/typing-game/backend/internal/db"
-	"github.com/Kumoichi/typing-game/backend/internal/handler"
-	"github.com/Kumoichi/typing-game/backend/internal/infrastructure/persistence"
+	"github.com/Kumoichi/typing-game/backend/interfaces/api/internal/registry"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
@@ -25,9 +23,10 @@ func Serve(migrations fs.FS) {
 	}
 	defer database.Close()
 
-	scoreRepo := persistence.NewScoreRepository(database.DB)
-	scoreUseCase := application.NewScoreUseCase(scoreRepo)
-	h := handler.New(scoreUseCase)
+	h, err := registry.NewHandler(database.DB)
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	r := chi.NewRouter()
 	r.Use(middleware.Logger)
