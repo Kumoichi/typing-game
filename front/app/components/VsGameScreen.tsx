@@ -26,7 +26,7 @@ const ROWS = 10
 const COLS = 8
 
 export default function VsGameScreen() {
-  const [timeLeft, setTimeLeft] = useState(180)
+  const [timeLeft, setTimeLeft] = useState(10)
   const [gameStarted, setGameStarted] = useState(false)
   const [gameOver, setGameOver] = useState(false)
 
@@ -52,6 +52,8 @@ export default function VsGameScreen() {
   const [p2Sentence, setP2Sentence] = useState(() => SENTENCES[1])
   const [p1Input, setP1Input] = useState('')
   const [p2Input, setP2Input] = useState('')
+  const [p1WordsTyped, setP1WordsTyped] = useState(0)
+  const [p2WordsTyped, setP2WordsTyped] = useState(0)
 
   const p1Ref = useRef<HTMLInputElement>(null)
   const p2Ref = useRef<HTMLInputElement>(null)
@@ -70,6 +72,24 @@ export default function VsGameScreen() {
     const timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000)
     return () => clearInterval(timer)
   }, [timeLeft, gameStarted, gameOver])
+
+  useEffect(() => {
+    if (!gameOver || !gameStarted) return
+    const elapsedMinutes = (10 - timeLeft) / 60 || (10 / 60)
+    const p1Wpm = Math.round(p1WordsTyped / elapsedMinutes)
+    const p2Wpm = Math.round(p2WordsTyped / elapsedMinutes)
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL
+    fetch(`${apiUrl}/api/scores`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ wpm: p1Wpm, accuracy: 100 }),
+    })
+    fetch(`${apiUrl}/api/scores`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ wpm: p2Wpm, accuracy: 100 }),
+    })
+  }, [gameOver, gameStarted, p1WordsTyped, p2WordsTyped, timeLeft])
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60)
@@ -95,6 +115,7 @@ export default function VsGameScreen() {
         combo: prev.combo + 1,
         score: prev.score + 100 + prev.combo * 10,
       }))
+      setP1WordsTyped((prev) => prev + p1Sentence.trim().split(' ').length)
       setP1Input('')
       setP1Sentence(pickSentence())
     }
@@ -110,6 +131,7 @@ export default function VsGameScreen() {
         combo: prev.combo + 1,
         score: prev.score + 100 + prev.combo * 10,
       }))
+      setP2WordsTyped((prev) => prev + p2Sentence.trim().split(' ').length)
       setP2Input('')
       setP2Sentence(pickSentence())
     }
@@ -151,13 +173,15 @@ export default function VsGameScreen() {
   }
 
   const restart = () => {
-    setTimeLeft(180)
+    setTimeLeft(10)
     setGameStarted(false)
     setGameOver(false)
     setPlayer1({ level: 1, combo: 0, score: 0, status: 'ready' })
     setPlayer2({ level: 1, combo: 0, score: 0, status: 'ready' })
     setP1Input('')
     setP2Input('')
+    setP1WordsTyped(0)
+    setP2WordsTyped(0)
     setP1Sentence(pickSentence())
     setP2Sentence(pickSentence())
   }
