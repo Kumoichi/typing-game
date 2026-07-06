@@ -27,12 +27,15 @@ func main() {
 		log.Fatal("DATABASE_URL is required")
 	}
 
+	// dsnにはENVから渡ってきた、DATABASE_URLがきている。その情報をDBにつなげるために渡す
 	database, err := db.New(dsn, migrations)
 	if err != nil {
 		log.Fatal(err)
 	}
+	// main関数が終わり次第クローズするように書いてある
 	defer database.Close()
 
+	// DIをしている
 	scoreRepo := persistence.NewScoreRepository(database.DB)
 	scoreUseCase := application.NewScoreUseCase(scoreRepo)
 	h := handler.New(scoreUseCase)
