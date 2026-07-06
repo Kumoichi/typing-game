@@ -1,6 +1,7 @@
 package api
 
 import (
+	"fmt"
 	"io/fs"
 	"log"
 	"net/http"
@@ -16,10 +17,7 @@ import (
 )
 
 func Serve(migrations fs.FS) {
-	dsn := os.Getenv("DATABASE_URL")
-	if dsn == "" {
-		log.Fatal("DATABASE_URL is required")
-	}
+	dsn := buildDSN()
 
 	database, err := db.New(dsn, migrations)
 	if err != nil {
@@ -49,4 +47,28 @@ func Serve(migrations fs.FS) {
 
 	log.Printf("Server running on :%s", port)
 	log.Fatal(http.ListenAndServe(":"+port, r))
+}
+
+func buildDSN() string {
+	host := os.Getenv("PSQL_HOST")
+	port := os.Getenv("PSQL_PORT")
+	user := os.Getenv("PSQL_USER")
+	password := os.Getenv("PSQL_PASSWORD")
+	dbname := os.Getenv("PSQL_DATABASE")
+	sslmode := os.Getenv("PSQL_SSLMODE")
+
+	if host == "" || user == "" || password == "" || dbname == "" {
+		log.Fatal("PSQL_HOST, PSQL_USER, PSQL_PASSWORD, PSQL_DATABASE are required")
+	}
+	if port == "" {
+		port = "5432"
+	}
+	if sslmode == "" {
+		sslmode = "disable"
+	}
+
+	return fmt.Sprintf(
+		"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
+		host, port, user, password, dbname, sslmode,
+	)
 }
