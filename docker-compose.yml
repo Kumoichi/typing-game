@@ -20,7 +20,12 @@ services:
     ports:
       - "8080:8080"
     environment:
-      DATABASE_URL: ${DATABASE_URL}
+      PSQL_HOST: ${PSQL_HOST}
+      PSQL_PORT: ${PSQL_PORT}
+      PSQL_USER: ${PSQL_USER}
+      PSQL_PASSWORD: ${PSQL_PASSWORD}
+      PSQL_DATABASE: ${PSQL_DATABASE}
+      PSQL_SSLMODE: ${PSQL_SSLMODE}
       PORT: ${PORT}
       APPLICATION_TYPE: api
     depends_on:
